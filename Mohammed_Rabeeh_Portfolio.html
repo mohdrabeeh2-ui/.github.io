@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Rabeeh, ACCA — Finance & Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --surface: #16161f;
+  --surface2: #1c1c28;
+  --border: #2a2a3a;
+  --accent: #4f8fff;
+  --accent2: #7c5cff;
+  --accent3: #00d4aa;
+  --text: #e8e8f0;
+  --text2: #9898b0;
+  --text3: #68688a;
+  --warm: #ff6b4a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ═══════ GRAIN OVERLAY ═══════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════ AMBIENT GLOW ═══════ */
+.glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-1 { background: var(--accent); top: -200px; left: -200px; }
+.glow-2 { background: var(--accent2); bottom: -200px; right: -200px; }
+
+/* ═══════ LAYOUT ═══════ */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════ NAV ═══════ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 20px 0;
+  backdrop-filter: blur(20px);
+  background: rgba(10, 10, 15, 0.8);
+  border-bottom: 1px solid rgba(42, 42, 58, 0.5);
+}
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ═══════ HERO ═══════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+}
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 60px;
+  align-items: center;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.78rem;
+  color: var(--accent3);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  background: rgba(0, 212, 170, 0.05);
+}
+.hero-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent3);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 4rem;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn {
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79, 143, 255, 0.3); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* HERO CARD */
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+}
+.card-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.card-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.card-title {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+.card-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ═══════ SECTIONS ═══════ */
+section {
+  padding: 100px 0;
+}
+.section-label {
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.8rem;
+  letter-spacing: -1.5px;
+  margin-bottom: 16px;
+}
+.section-desc {
+  color: var(--text2);
+  font-size: 1.05rem;
+  font-weight: 300;
+  max-width: 600px;
+  margin-bottom: 48px;
+}
+
+/* ═══════ EXPERIENCE ═══════ */
+.exp-grid { display: flex; flex-direction: column; gap: 24px; }
+.exp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px;
+  transition: all 0.3s;
+  position: relative;
+}
+.exp-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.exp-company {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.exp-badge {
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.exp-badge.current { background: rgba(0, 212, 170, 0.1); color: var(--accent3); border: 1px solid rgba(0, 212, 170, 0.2); }
+.exp-badge.prev { background: rgba(79, 143, 255, 0.1); color: var(--accent); border: 1px solid rgba(79, 143, 255, 0.2); }
+.exp-role {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.exp-meta {
+  font-size: 0.85rem;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+.exp-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.exp-tag {
+  padding: 5px 14px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: var(--text2);
+  font-weight: 500;
+}
+
+/* ═══════ CAPABILITIES ═══════ */
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.cap-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.cap-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+.cap-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+.cap-icon.blue { background: rgba(79, 143, 255, 0.1); }
+.cap-icon.purple { background: rgba(124, 92, 255, 0.1); }
+.cap-icon.green { background: rgba(0, 212, 170, 0.1); }
+.cap-icon.warm { background: rgba(255, 107, 74, 0.1); }
+.cap-icon.cyan { background: rgba(0, 200, 255, 0.1); }
+.cap-icon.gold { background: rgba(255, 200, 50, 0.1); }
+.cap-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.cap-desc {
+  font-size: 0.88rem;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ═══════ CREDENTIALS ═══════ */
+.cred-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.cred-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.cred-card:hover { border-color: var(--accent); }
+.cred-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.cred-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.cred-org {
+  font-size: 0.82rem;
+  color: var(--text3);
+}
+
+/* ═══════ TOOLKIT ═══════ */
+.tool-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tool-pill {
+  padding: 10px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text2);
+  transition: all 0.3s;
+}
+.tool-pill:hover { border-color: var(--accent); color: var(--text); }
+
+/* ═══════ CONTACT ═══════ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.contact-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.contact-icon {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+.contact-label {
+  font-size: 0.72rem;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.contact-value {
+  font-size: 0.9rem;
+  color: var(--text);
+  font-weight: 500;
+  word-break: break-all;
+}
+
+/* ═══════ FOOTER ═══════ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  text-align: center;
+}
+footer p {
+  font-size: 0.82rem;
+  color: var(--text3);
+}
+
+/* ═══════ ANIMATIONS ═══════ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 768px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero-card { display: none; }
+  .cap-grid { grid-template-columns: 1fr; }
+  .cred-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .section-title { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">MR<span>.</span></a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div>
+        <div class="hero-tag">Open to Opportunities</div>
+        <h1>Mohammed<br>Rabeeh<em>,</em> ACCA</h1>
+        <p class="hero-desc">
+          Finance professional building at the intersection of FP&A, strategic analysis, and AI-powered automation. Currently driving financial planning, investor reporting, and workflow transformation at a Series A tech startup in Riyadh.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:mohdrabeeh2@gmail.com" class="btn btn-primary">Get in Touch</a>
+          <a href="https://www.linkedin.com/in/mohammed-rabeeh-acca-534783133/" target="_blank" class="btn btn-outline">LinkedIn →</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-avatar">MR</div>
+        <div class="card-name">Mohammed Rabeeh</div>
+        <div class="card-title">Financial Analyst @ Soum</div>
+        <div class="card-stats">
+          <div class="stat">
+            <div class="stat-value">3+</div>
+            <div class="stat-label">Years Exp</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">ACCA</div>
+            <div class="stat-label">Qualified</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Entities Managed</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Languages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label fade-in">Track Record</div>
+    <h2 class="section-title fade-in">Professional Experience</h2>
+    <p class="section-desc fade-in">Building financial infrastructure and driving strategic decisions in high-growth, VC-backed environments.</p>
+    <div class="exp-grid">
+      <div class="exp-card fade-in">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Soum</div>
+            <div class="exp-role">Financial Analyst</div>
+            <div class="exp-meta">Riyadh, Saudi Arabia · Aug 2024 – Present</div>
+          </div>
+          <span class="exp-badge current">Current</span>
+        </div>
+        <p style="color: var(--text2); font-size: 0.9rem; margin-bottom: 16px; font-weight: 300;">
+          Series A, VC-backed technology marketplace for pre-owned electronics and cars. Multi-entity structure across Cayman Islands, KSA, and UAE.
+        </p>
+        <div class="exp-highlights">
+          <span class="exp-tag">Budgeting & Forecasting</span>
+          <span class="exp-tag">Financial Modeling</span>
+          <span class="exp-tag">Investor Reporting</span>
+          <span class="exp-tag">Variance Analysis</span>
+          <span class="exp-tag">Month-End Controlling</span>
+          <span class="exp-tag">Cash Flow Forecasting</span>
+          <span class="exp-tag">AI Agent Deployment</span>
+          <span class="exp-tag">Multi-Entity Consolidation</span>
+          <span class="exp-tag">ZATCA Compliance</span>
+          <span class="exp-tag">Board Materials</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade-in">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Ice Treat</div>
+            <div class="exp-role">Strategy & Finance Associate</div>
+            <div class="exp-meta">Hyderabad, India · Apr 2023 – Apr 2025</div>
+          </div>
+          <span class="exp-badge prev">Previous</span>
+        </div>
+        <p style="color: var(--text2); font-size: 0.9rem; margin-bottom: 16px; font-weight: 300;">
+          Early-stage FMCG startup spanning B2C and B2B channels. Partnered with founders from inception to build financial and operational infrastructure.
+        </p>
+        <div class="exp-highlights">
+          <span class="exp-tag">Growth Strategy</span>
+          <span class="exp-tag">Unit Economics</span>
+          <span class="exp-tag">Fundraising Decks</span>
+          <span class="exp-tag">Market Research</span>
+          <span class="exp-tag">Pricing Analysis</span>
+          <span class="exp-tag">Liquidity Planning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="container">
+    <div class="section-label fade-in">What I Bring</div>
+    <h2 class="section-title fade-in">Core Capabilities</h2>
+    <p class="section-desc fade-in">A blend of financial depth, strategic thinking, and technology-forward execution.</p>
+    <div class="cap-grid">
+      <div class="cap-card fade-in">
+        <div class="cap-icon blue">📊</div>
+        <div class="cap-title">FP&A & Controlling</div>
+        <div class="cap-desc">Budgeting, forecasting, variance analysis, month-end close, management reporting packs (P&L through EBITDA), and KPI dashboards for executive and board audiences.</div>
+      </div>
+      <div class="cap-card fade-in">
+        <div class="cap-icon purple">🧮</div>
+        <div class="cap-title">Financial Modeling</div>
+        <div class="cap-desc">Multi-year projections, DCF, IRR/NPV feasibility models, cohort-based cashflows, scenario & sensitivity analysis. Currently pursuing FMVA (LBO, M&A, Comps).</div>
+      </div>
+      <div class="cap-card fade-in">
+        <div class="cap-icon green">🤖</div>
+        <div class="cap-title">AI Workflow Automation</div>
+        <div class="cap-desc">Deploying AI agents for data reconciliation, report generation, invoice processing, and compliance documentation. Building structured prompting frameworks for finance teams.</div>
+      </div>
+      <div class="cap-card fade-in">
+        <div class="cap-icon warm">📈</div>
+        <div class="cap-title">Investor & Board Reporting</div>
+        <div class="cap-desc">Crafting structured narratives from complex financial data — pitch decks, board materials, fundraising documentation, and stakeholder presentations.</div>
+      </div>
+      <div class="cap-card fade-in">
+        <div class="cap-icon cyan">🏛️</div>
+        <div class="cap-title">Regulatory & Compliance</div>
+        <div class="cap-desc">ZATCA (VAT, WHT, Zakat, e-invoicing), IFRS standards, multi-entity consolidation across Cayman–KSA–UAE corporate structures. Audit readiness and governance.</div>
+      </div>
+      <div class="cap-card fade-in">
+        <div class="cap-icon gold">🤝</div>
+        <div class="cap-title">Business Partnering</div>
+        <div class="cap-desc">Cross-functional collaboration with Operations, HR, Product, and C-suite. Translating financial insights into strategic actions, cost optimization, and investment decisions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="container">
+    <div class="section-label fade-in">Qualifications</div>
+    <h2 class="section-title fade-in">Credentials</h2>
+    <p class="section-desc fade-in">Professional qualifications that back the work.</p>
+    <div class="cred-grid">
+      <div class="cred-card fade-in">
+        <div class="cred-badge">Qualified</div>
+        <div class="cred-name">ACCA Affiliate</div>
+        <div class="cred-org">Association of Chartered Certified Accountants (UK)</div>
+      </div>
+      <div class="cred-card fade-in">
+        <div class="cred-badge">In Progress</div>
+        <div class="cred-name">FMVA®</div>
+        <div class="cred-org">Wall Street Prep — LBO, M&A, Valuation</div>
+      </div>
+      <div class="cred-card fade-in">
+        <div class="cred-badge">Degree</div>
+        <div class="cred-name">B.Com (Acc & Finance)</div>
+        <div class="cred-org">Annamalai University, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit">
+  <div class="container">
+    <div class="section-label fade-in">Technical Stack</div>
+    <h2 class="section-title fade-in">Toolkit</h2>
+    <p class="section-desc fade-in">The tools and technologies I work with daily.</p>
+    <div class="tool-grid fade-in">
+      <span class="tool-pill">Advanced Excel / VBA</span>
+      <span class="tool-pill">Power BI</span>
+      <span class="tool-pill">Tableau</span>
+      <span class="tool-pill">SQL</span>
+      <span class="tool-pill">Financial Modeling</span>
+      <span class="tool-pill">DCF / IRR / NPV</span>
+      <span class="tool-pill">ERP Systems</span>
+      <span class="tool-pill">AI Agents & LLMs</span>
+      <span class="tool-pill">Prompt Engineering</span>
+      <span class="tool-pill">Automated Reporting</span>
+      <span class="tool-pill">IFRS</span>
+      <span class="tool-pill">ZATCA / VAT / WHT</span>
+      <span class="tool-pill">Investor Decks</span>
+      <span class="tool-pill">BigQuery</span>
+      <span class="tool-pill">English</span>
+      <span class="tool-pill">Arabic</span>
+      <span class="tool-pill">Hindi</span>
+      <span class="tool-pill">Malayalam</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label fade-in">Let's Connect</div>
+    <h2 class="section-title fade-in">Get in Touch</h2>
+    <p class="section-desc fade-in">Open to FP&A, Controlling, Consulting, and AI Strategy roles in Riyadh and across the GCC.</p>
+    <div class="contact-grid">
+      <a href="mailto:mohdrabeeh2@gmail.com" class="contact-card fade-in">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">mohdrabeeh2@gmail.com</div>
+      </a>
+      <a href="tel:+966532814258" class="contact-card fade-in">
+        <div class="contact-icon">📱</div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+966 532 814 258</div>
+      </a>
+      <a href="https://www.linkedin.com/in/mohammed-rabeeh-acca-534783133/" target="_blank" class="contact-card fade-in">
+        <div class="contact-icon">💼</div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">Mohammed Rabeeh</div>
+      </a>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">📍</div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Riyadh, Saudi Arabia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Mohammed Rabeeh, ACCA · Riyadh, Saudi Arabia · 2026</p>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth scroll for nav links
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
